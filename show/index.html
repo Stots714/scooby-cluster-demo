@@ -54,6 +54,9 @@ h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:8px}
 .story h3{font-size:24px;margin:0 0 6px}
 .story p{margin:0}
 .feat h3{font-size:24px;margin:0 0 6px}
+.fsub{font-size:26px;margin:40px 0 18px;color:var(--muted)}
+.feats.plan{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feats.plan .line{background:var(--rule)}
 .feat p{margin:0}
 .tag{display:inline-block;font:600 13px/1 "Barlow",sans-serif;color:var(--blue);border:1px solid currentColor;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:3px}
 :root[data-theme=dark] .tag{color:#8fb1ff}
@@ -92,9 +95,9 @@ footer p{margin:0;color:var(--muted);font-size:15px;max-width:40em}
 .qrbox{display:flex;gap:14px;align-items:center}
 .qr{width:112px;height:112px;border-radius:6px;flex:none}
 .qrbox span{font:600 18px/1.2 "Saira Condensed",sans-serif;max-width:8em}
-@media (max-width:900px){.feats,.story,.buy{grid-template-columns:repeat(2,minmax(0,1fr))}.qrbox{display:none}}
+@media (max-width:900px){.feats,.feats.plan,.story,.buy{grid-template-columns:repeat(2,minmax(0,1fr))}.qrbox{display:none}}
 @media (max-width:600px){
-  .feats,.road,.story,.buy{grid-template-columns:minmax(0,1fr)}
+  .feats,.feats.plan,.road,.story,.buy{grid-template-columns:minmax(0,1fr)}
   .specs{columns:1}
   .plate dl{grid-template-columns:minmax(0,1fr);gap:0}
   .plate dt{padding-top:10px;font-size:13px}
@@ -117,7 +120,7 @@ footer p{margin:0;color:var(--muted);font-size:15px;max-width:40em}
   .plate dd{font-size:12.5px;letter-spacing:.04em;word-spacing:.2em}.plate dt{font-size:8.5px;padding-top:.35em}.plate .pt{margin-bottom:3px;font-size:8px}
   h2{font-size:18px;margin-bottom:1px}.sub{margin-bottom:5px;font-size:10px}
   .story{grid-template-columns:repeat(4,1fr);gap:12px}.story li{padding-top:5px;break-inside:avoid;border-top-width:2px}.story h3{font-size:13.5px;margin:0 0 2px}.story p{font-size:9.5px;line-height:1.35}.story .k{font-size:10px;margin:0 0 1px}.story .tag{font-size:8px;padding:1px 5px}
-  .feats{grid-template-columns:repeat(3,1fr);gap:6px 16px}.feat h3{font-size:13.5px;margin-bottom:2px}.feat p{font-size:9.5px;line-height:1.35}.feat .fl{height:10px;margin-bottom:1px}.feat .line{width:26px;height:2px}.feat .tag{font-size:8px;padding:1px 5px}
+  .feats{grid-template-columns:repeat(3,1fr);gap:6px 16px}.feats.plan{grid-template-columns:repeat(4,1fr)}.fsub{font-size:12px;margin:6px 0 3px}.feat h3{font-size:13.5px;margin-bottom:2px}.feat p{font-size:9.5px;line-height:1.35}.feat .fl{height:10px;margin-bottom:1px}.feat .line{width:26px;height:2px}.feat .tag{font-size:8px;padding:1px 5px}
   .power{break-inside:avoid}footer{break-inside:avoid}.qrbox span{max-width:none;font-size:13px}
   .meter{margin:4px 0 0}.axis{height:74px}.track,.seg{top:36px;height:9px}.lab{bottom:42px}.lab b{font-size:15px}.lab span{font-size:9px}.tick{top:49px;font-size:8.5px}
   .note{font-size:9px;margin-top:0}
@@ -163,8 +166,10 @@ footer p{margin:0;color:var(--muted);font-size:15px;max-width:40em}
 <section class="band feband">
   <div class="wrap">
     <h2>What makes this wagon different</h2>
-    <p class="sub">Some of it is on the car, some is still on the bench. Anything marked planned is designed and recorded but not fitted yet.</p>
+    <p class="sub">Six things built or bought for it, and four more designed but not fitted yet.</p>
     <div class="feats" id="feats"></div>
+    <h3 class="fsub">Designed, not fitted yet</h3>
+    <div class="feats plan" id="plan"></div>
   </div>
 </section>
 
@@ -218,36 +223,39 @@ const STORY=[
 const FEATS=[
  ["Two wagons became one","A second 1993 wagon gave up its complete 2004 Japanese-market STI drivetrain: the 6-speed with driver-controlled centre diff, the R180 rear diff, driveshaft, STI hubs and axles.",0],
  ["Built to rev","Wössner forged pistons, King bearings and Version 7 rods, weighed into four sets within about half a gram. The rotating assembly is balanced to 9,500 rpm, and it and the bores are WPC treated.",0],
- ["A chassis to match","Feal 441 coilovers (going back to Feal for a rebuild), a TSS Fab rear subframe and T-bar, Whiteline adjustable rear lateral arms, and STI Brembos on all four corners with stainless lines.",0],
+ ["A chassis to match","Feal 441 coilovers (going back to Feal for a rebuild), a TSS Fab rear subframe and T-bar on solid bushings, Whiteline adjustable rear lateral arms, and STI Brembos on all four corners with stainless lines.",0],
  ["A race engine computer","An Emtron KV8 runs the engine and a Hardwire PDM-28 switches the power, with soft starts and electronic fuses for every new load. The cable throttle is gone: it's drive-by-wire now.",0],
  ["Wired by hand","Every new circuit runs through a hand-built harness: a 122-way adapter to the factory plugs, Deutsch service breaks, and printed sleeve labels on its leads.",0],
  ["Flex fuel","Two Walbro 535 lph pumps in a Radium hanger feed IAG rails and Fuel Injector Clinic top-feed injectors. An ethanol sensor lets the tune follow whatever is in the tank, up to E85.",0],
  ["Grip it can predict","An on-board Jetson with LiDAR and a depth camera reads the road ahead and suggests how to set the centre diff before the tyres slip. It only advises, and the car drives the same without it.",1],
  ["A thermal battery for boost","A water-to-air intercooler on an A/C-chilled loop stores cold: it drains under boost, recharges while cruising, and shows its charge on the dash.",1],
- ["Oil before it's needed","An oil accumulator opens ahead of hard corners, predicted from cornering load and later from the road ahead, so the bearings never wait for pressure.",1]
+ ["Oil before it's needed","An oil accumulator opens ahead of hard corners, predicted from cornering load and later from the road ahead, so the bearings never wait for pressure.",1],
+ ["A wing with DRS","A rear wing with a drag-reduction flap, driven by logic that reads the KV8's sensors and the predictive system: flat on the straights, full downforce into corners. Design has just started.",1]
 ];
 const SPECS=[
  ["Engine",[["Block","EJ207 Version 7, bored to 92.5 mm"],["Pistons","Wössner forged, 92.5 mm"],["Rods and crank","OEM Version 7 forged; rods weight-matched"],["Bearings","King, rod and main"],["Balance","Rotating assembly to 9,500 rpm"],["Coating","WPC, rotating assembly and bores"],["Valves","Supertech: Inconel exhaust, black-nitride intake"],["Guides and seals","GSC; three-angle valve job"],["Head seal","Athena fire-ring gasket, ARP head studs"],["Timing","Gates T328RB kit, Company 23 belt guide, OE idlers and tensioner"],["Pumps","OE JDM oil pump and water pump"],["Oil pan","IAG competition pan with pickup and baffles"],["Damper","ATI Super Damper"],["Engine oil","Driven Racing Oil BR30 5W-30 break-in"]]],
- ["Turbo, intake and exhaust",[["Turbo","Forced Performance Blue, new, quick-disconnect oil feed"],["First turbo","VF30, bought used at about 40,000 km, then 1,500 more miles"],["Up-pipe","Perrin 2 in"],["Headers","Unequal-length"],["Heat","PTP turbo blanket"],["Inlet","Agency Power hard turbo inlet"],["Manifold gasket","Grimmspeed 8 mm thermal"],["Boost control","Cobb 3-port solenoid"]]],
+ ["Turbo, intake and exhaust",[["Turbo","Forced Performance Blue, new, quick-disconnect oil feed"],["First turbo","VF30, bought used at about 40,000 km, then 1,500 more miles"],["Up-pipe","Perrin 2 in"],["Headers","Unequal-length"],["Heat","PTP turbo blanket"],["Inlet","Agency Power hard turbo inlet"],["Manifold gasket","Grimmspeed 8 mm thermal"],["Boost control","Cobb 3-port solenoid"],["Air-oil separator","Precision Works, IAG's private-label version"]]],
  ["Fuel",[["Pumps","Two Walbro F90000295, 535 lph each"],["Hanger","Radium twin-pump"],["Check valves","Racetronix CKV-1102, one per pump"],["Pump tubes","CJ Motorsports PTFE"],["Filter","Radium inline, with check valve"],["Rails","IAG parallel feed, return style"],["Regulator","Radium multi-port"],["Injectors","Fuel Injector Clinic 1050 cc, top-feed"],["Ethanol","Continental flex sensor"]]],
  ["Drivetrain",[["Gearbox","2004 JDM STI 6-speed TY856WB3KA, DCCD"],["Front diff","A.P. Suretrac"],["Rear diff","R180, plated LSD"],["Driveshaft","STI, from the donor"],["Clutch","Exedy Hyper Single, new Subaru release bearing"],["Clutch line","Perrin"],["Shifter","CAE shifter and shift rod"],["Gearbox mount","Cusco"],["Gear oil","Moty's M502 85W-140 and M509X"]]],
- ["Chassis, suspension and brakes",[["Coilovers","Feal 441, going back to Feal for a rebuild"],["Rear subframe","TSS Fab, with T-bar"],["Rear arms","Whiteline adjustable toe and camber arms; trailing arms stock"],["Sway bars","Whiteline, front and rear"],["Hubs","STI 5x100, donor axles"],["Brakes","STI Brembo on all four corners, rebuilt and powder-coated"],["Brake lines","Stainless braided"]]],
+ ["Chassis, suspension and brakes",[["Coilovers","Feal 441, going back to Feal for a rebuild"],["Rear subframe","TSS Fab, with T-bar, solid bushings"],["Rear arms","Whiteline adjustable toe and camber arms; trailing arms stock"],["Sway bars","Whiteline kit, front and rear, with links"],["Hubs","STI 5x100, donor axles"],["Brakes","STI Brembo on all four corners, rebuilt and powder-coated"],["Rotors","FactionFab slotted, front and rear"],["Brake lines","Stainless braided"],["Steering","Whiteline rack bushings, on hand"]]],
  ["Electronics, power and cooling",[["ECU","Emtron KV8"],["Power","Hardwire PDM-28"],["Throttle","Drive-by-wire conversion"],["Adapter","Tuning Technologies 122-way Denso jumper"],["Bulkhead","iWire harness"],["Connectors","Deutsch, with Brady PermaSleeve labels"],["Battery","30 Ah lithium iron phosphate"],["Alternator","200 A"],["Radiator","Koyo, with Mishimoto slim fans and shroud"],["Factory cluster","Stays"]]]
 ];
 const BUY=[
- ["Steering and chassis",["STI 13:1 steering rack, 2015 to 2021","Whiteline steering rack bushings","Electric power steering kit","DSS carbon driveshaft","Hardrace rear end links"]],
- ["Brakes and wheels",["FactionFab slotted rotors, front and rear","Hawk pads: Ceramic front, HPS rear","Motul RBF600 brake fluid","Four Hall-effect wheel speed sensors"]],
- ["Engine bay",["Samco radiator hoses","Cusco radiator cap","IAG air-oil separator"]],
+ ["Steering and chassis",["STI 13:1 steering rack, 2015 to 2021","Electric power steering kit","DSS carbon driveshaft"]],
+ ["Brakes and wheels",["Hawk pads: Ceramic front, HPS rear","Motul RBF600 brake fluid","Four Hall-effect wheel speed sensors"]],
+ ["Engine bay",["Samco radiator hoses","Cusco radiator cap"]],
  ["Body and cockpit",["Seibon carbon fenders, 10 mm wider","OE RS side skirts, front and rear lips","Front splitter, rear diffuser, canards","Zestek CAN steering hub with buttons"]]
 ];
 const ROAD=[
  ["Now","First start","now",["6-speed, R180 and engine in","FP Blue on, with its quick-disconnect oil feed","Flex fuel plumbed","KV8 and PDM-28 set up, drive-by-wire","First start, then 500 miles of break-in","Dyno"]],
  ["Next","Cool and grip","",["Thermal-battery intercooler","Wheel speed sensors and centre-diff control","Predictive oil accumulator"]],
- ["Later","The car that learns","",["Removable track-day cluster","In-car computers, LiDAR and camera","Predictive traction with a home training loop","The second engine"]]
+ ["Later","The car that learns","",["Removable track-day cluster","In-car computers, LiDAR and camera","Predictive traction with a home training loop","Rear wing with DRS","The second engine"]]
 ];
 const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("story").innerHTML=STORY.map(x=>`<li class="${x[2]?"now":""}"><p class="k">${x[2]?'<span class="tag">Now</span>':''}</p><h3>${E(x[0])}</h3><p>${E(x[1])}</p></li>`).join("");
-document.getElementById("feats").innerHTML=FEATS.map(f=>`<div class="feat"><div class="fl"><span class="line"></span>${f[2]?'<span class="tag">Planned</span>':''}</div><h3>${E(f[0])}</h3><p>${E(f[1])}</p></div>`).join("");
+const FT=f=>`<div class="feat"><div class="fl"><span class="line"></span></div><h3>${E(f[0])}</h3><p>${E(f[1])}</p></div>`;
+document.getElementById("plan").innerHTML=FEATS.filter(f=>f[2]).map(FT).join("");
+document.getElementById("feats").innerHTML=FEATS.filter(f=>!f[2]).map(f=>`<div class="feat"><div class="fl"><span class="line"></span>${f[2]?'<span class="tag">Planned</span>':''}</div><h3>${E(f[0])}</h3><p>${E(f[1])}</p></div>`).join("");
 document.getElementById("specs").innerHTML=SPECS.map(g=>`<div class="grp"><h3>${E(g[0])}</h3><table><tbody>${g[1].map(r=>`<tr><th scope="row">${E(r[0])}</th><td>${E(r[1])}</td></tr>`).join("")}</tbody></table></div>`).join("");
 document.getElementById("buy").innerHTML=BUY.map(g=>`<div><h3>${E(g[0])}</h3><ul>${g[1].map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("");
 document.getElementById("road").innerHTML=ROAD.map(r=>`<div class="step ${r[2]}"><p class="when">${E(r[0])}${r[2]?'<span class="tag">In progress</span>':''}</p><h3>${E(r[1])}</h3><ul>${r[3].map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("");
